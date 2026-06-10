@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "AttendFace",
+    "slug": "AttendFace",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "attendface",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": false,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.attendface.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "AttendFace uses the camera to detect and recognize student faces for taking attendance. Face data never leaves this device.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.attendface.app",
+      "permissions": ["android.permission.CAMERA"],
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-asset",
+      "onnxruntime-react-native",
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "AttendFace needs camera access to detect and recognize faces for attendance. All processing happens on-device.",
+          "enableMicrophonePermission": false
+        }
+      ]
+    ]
+  }
+}

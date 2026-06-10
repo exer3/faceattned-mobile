@@ -1,0 +1,18 @@
+diff --git a/node_modules/onnxruntime-react-native/android/build.gradle b/node_modules/onnxruntime-react-native/android/build.gradle
+index 41b4359..3727134 100644
+--- a/node_modules/onnxruntime-react-native/android/build.gradle
++++ b/node_modules/onnxruntime-react-native/android/build.gradle
+@@ -247,7 +247,12 @@ dependencies {
+     extractLibs "com.microsoft.onnxruntime:onnxruntime-android:latest.integration@aar"
+   }
+ 
+-  if (VersionNumber.parse(REACT_NATIVE_VERSION) < VersionNumber.parse("0.71")) {
++  // Patched: Gradle's internal VersionNumber API was removed in Gradle 8.
++  // Parse the RN version manually instead. (fbjni headers only needed for RN < 0.71.)
++  def __rnParts = REACT_NATIVE_VERSION.replaceAll('[^0-9.]', '').tokenize('.')
++  def __rnMajor = __rnParts.size() > 0 ? __rnParts[0].toInteger() : 0
++  def __rnMinor = __rnParts.size() > 1 ? __rnParts[1].toInteger() : 0
++  if (__rnMajor == 0 && __rnMinor < 71) {
+     extractLibs "com.facebook.fbjni:fbjni:+:headers"
+     extractLibs "com.facebook.fbjni:fbjni:+"
+   }
